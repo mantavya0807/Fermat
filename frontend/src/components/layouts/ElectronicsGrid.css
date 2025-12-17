@@ -1,0 +1,248 @@
+.electronics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Featured card */
+.electronics-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.electronics-featured:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: #3B82F6;
+}
+
+.featured-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--bg-tertiary);
+}
+
+.featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 16px;
+  background: #3B82F6;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 20px;
+}
+
+.featured-content {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.featured-brand {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #3B82F6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.featured-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.featured-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 auto;
+}
+
+.featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.featured-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.featured-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.featured-btn-cart {
+  padding: 12px 24px;
+  background: #3B82F6;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.featured-btn-cart:hover {
+  background: #2563EB;
+}
+
+.featured-btn-save {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.featured-btn-save:hover,
+.featured-btn-save.saved {
+  background: #FDF2F8;
+  border-color: #EC4899;
+  color: #EC4899;
+}
+
+/* Regular grid */
+.electronics-regular {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.electronics-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  animation: fadeIn 0.4s ease backwards;
+  transition: all 0.3s ease;
+}
+
+.electronics-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: #3B82F6;
+}
+
+.electronics-card-image {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--bg-tertiary);
+}
+
+.electronics-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.electronics-card:hover .electronics-card-image img {
+  transform: scale(1.05);
+}
+
+.electronics-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  background: #3B82F6;
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.electronics-card-info {
+  padding: 16px;
+}
+
+.electronics-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #3B82F6;
+  text-transform: uppercase;
+}
+
+.electronics-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 6px 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.electronics-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.electronics-rating svg {
+  color: #F59E0B;
+}
+
+.electronics-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+  .electronics-regular {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .electronics-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .electronics-regular {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .electronics-regular {
+    grid-template-columns: 1fr;
+  }
+}
+

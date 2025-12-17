@@ -1,0 +1,99 @@
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-image {
+  aspect-ratio: 1;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 0%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.skeleton-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.skeleton-badge {
+  width: 70px;
+  height: 20px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+}
+
+.skeleton-brand {
+  width: 50px;
+  height: 16px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+}
+
+.skeleton-title {
+  width: 80%;
+  height: 20px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+}
+
+.skeleton-description {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skeleton-line {
+  height: 14px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-rating {
+  width: 100px;
+  height: 16px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+}
+
+.skeleton-price {
+  width: 80px;
+  height: 24px;
+  background: var(--skeleton-base);
+  border-radius: 4px;
+  margin-top: auto;
+}
+
+@media (max-width: 640px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
+

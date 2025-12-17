@@ -1,0 +1,265 @@
+.category-showcase {
+  padding: 48px 0;
+}
+
+.showcase-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.showcase-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.showcase-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Grid */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* Card */
+.category-card {
+  position: relative;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  animation: fadeIn 0.5s ease backwards;
+  animation-delay: var(--delay);
+}
+
+.category-card:focus-visible {
+  outline: 3px solid var(--category-primary);
+  outline-offset: 3px;
+}
+
+/* Background */
+.category-card-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.category-card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.category-card:hover .category-card-bg img {
+  transform: scale(1.1);
+}
+
+.category-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--category-gradient);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.category-card:hover .category-card-overlay {
+  opacity: 0.9;
+}
+
+/* Floating shapes */
+.category-card-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shape-1 {
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  right: -50px;
+}
+
+.shape-2 {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  left: -30px;
+}
+
+.category-card:hover .shape-1 {
+  transform: translate(-20px, 20px) scale(1.2);
+}
+
+.category-card:hover .shape-2 {
+  transform: translate(20px, -20px) scale(1.2);
+}
+
+/* Content */
+.category-card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: white;
+  z-index: 1;
+}
+
+.category-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-card-icon {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.category-card-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-card-name {
+  transform: translateY(-4px);
+}
+
+.category-card-tagline {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.category-card-count {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.category-card-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 50%;
+  color: var(--category-primary);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-card-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .category-card:nth-child(4),
+  .category-card:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .category-card {
+    height: 240px;
+  }
+
+  .category-card-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .category-card-name {
+    font-size: 1.125rem;
+  }
+
+  .category-card-tagline {
+    display: none;
+  }
+
+  .showcase-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    height: 180px;
+  }
+
+  .category-card-content {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .category-card-icon {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .category-card-name {
+    margin-bottom: 4px;
+  }
+
+  .category-card-arrow {
+    position: absolute;
+    right: 20px;
+    opacity: 1;
+    transform: none;
+    width: 36px;
+    height: 36px;
+  }
+}
+

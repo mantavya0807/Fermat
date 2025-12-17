@@ -1,0 +1,59 @@
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 12px;
+  animation: slideInRight 0.3s ease;
+}
+
+.error-banner-icon {
+  flex-shrink: 0;
+  color: var(--error-text);
+}
+
+.error-banner-content {
+  flex: 1;
+}
+
+.error-banner-message {
+  font-size: 0.9375rem;
+  color: var(--error-text);
+  margin: 0;
+}
+
+.error-banner-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  color: var(--error-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.error-banner-retry:hover {
+  background: var(--error-border);
+}
+
+@media (max-width: 640px) {
+  .error-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .error-banner-retry {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
